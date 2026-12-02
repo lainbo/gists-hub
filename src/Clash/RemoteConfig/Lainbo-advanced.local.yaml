@@ -654,14 +654,6 @@ rule-providers:
     path: ./ruleset/China.list
     interval: 86400
 
-  DownloadACL4SSR:
-    type: http
-    behavior: classical
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
-    path: ./ruleset/DownloadACL4SSR.list
-    interval: 86400
-
   Download:
     type: http
     behavior: classical
@@ -715,7 +707,6 @@ rules:
   - RULE-SET,SteamCN,🔗 无需代理
   - RULE-SET,SteamCNMeta,🔗 无需代理
   - RULE-SET,China,🔗 无需代理
-  - RULE-SET,DownloadACL4SSR,🔗 无需代理
   - RULE-SET,Download,🔗 无需代理
   - GEOIP,CN,🔗 无需代理,no-resolve
   - MATCH,💠 容错规则
