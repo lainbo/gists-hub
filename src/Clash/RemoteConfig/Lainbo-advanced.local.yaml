@@ -272,12 +272,14 @@ proxy-groups:
       - 🇯🇵 日本自动
 
   - name: 💬 AI专用
-    type: url-test
+    type: fallback
     use:
       - Subscription1
       # - Subscription2
-    filter: "(?i).*(\\bqq\\s*pw\\b|\\batt\\b|\\bvircs\\b|家宽|\\bhawaii\\b).*"
-    tolerance: 200
+    # 反引号分隔两段正则，节点按段落先后排序：先用家宽等优质节点，没有或不可用时再用其他支持 AI 的地区
+    filter: "(?i).*(\\bqq\\s*pw\\b|\\batt\\b|\\bvircs\\b|家宽|\\bhawaii\\b).*`(?i)^((?!实验性|日用|San ?Jose|(?<!白)俄罗斯|莫斯科|圣彼得堡|[新]?西伯[力利]亚|哈巴罗夫斯克|Russia|Moscow|Petersburg|Siberia|\\bRU[S]?\\b|港|Hong ?Kong|\\b(?:HK[G]?|HKT|HKBN|HGC|WTT|CMI)\\d*\\b|澳门|Macao|\\bCTM\\b|朝鲜|North ?Korea|古巴|Cuba|伊朗|Iran|叙利亚|Syria|乌克兰|Ukraine|委内瑞拉|Venezuela|🇭🇰|🇲🇴|🇷🇺|🇰🇵|🇨🇺|🇮🇷|🇸🇾|🇺🇦|🇻🇪).)*$"
+    # 一个节点都匹配不到时拒绝连接，mihomo 默认会改走直连
+    empty-fallback: REJECT
     lazy: true
     expected-status: 204
 
