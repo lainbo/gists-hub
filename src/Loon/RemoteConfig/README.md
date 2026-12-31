@@ -21,5 +21,5 @@ git update-index --no-assume-unchanged 文件路径
 4. 运行`pnpm run generateLoon`，即可根据你的信息在`src\Loon\RemoteConfig\dist`中生成一个Loon的配置文件
 5. 运行`pnpm run uploadLoon`，即可上传上面的这个配置到Gist，以供Loon直接下载完整配置
 6. 当然你可以直接运行`pnpm run syncLoon`，这将先生成配置，再自动上传
-7. 你可以运行`pnpm run downloadLoon`从Gist下载配置到本地，会覆盖本地的 LoonTemplate.conf 模板文件(暂未实现)
+7. 你可以运行`pnpm run downloadLoon`从Gist下载配置到本地，会覆盖本地的 LoonTemplate.conf 模板文件
 8. 在Loon底部的配置按钮，找到从URL下载选项，填入命令行输出的建议链接即可
