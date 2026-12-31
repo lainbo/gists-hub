@@ -13,7 +13,8 @@ const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
 function replaceContent(content) {
   const serverRemoteReg = /\[Remote Proxy\]([\s\S]*?)\[Remote Filter\]/
   const serverFlagStr = `[Remote Proxy]\n${config.remoteFlag}\n\n[Remote Filter]`
-  const dohReg = /doh-server=([^\n]+)/
+  // 生成配置时写入的是 dnsFlag（目前为 doh3-server），这里要匹配同一个字段，否则私有 DoH 会留在模板里
+  const dohReg = new RegExp(`^${config.dnsFlag}=.+`, 'm')
 
   content = content.replace(serverRemoteReg, serverFlagStr).replace(dohReg, '# doh-server=')
   return content
