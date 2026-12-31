@@ -92,16 +92,22 @@ function writeTextFile(filePath, lines, headerLines = []) {
   fs.writeFileSync(filePath, `${content}\n`)
 }
 
-function listGeneratedOutputs() {
+function listGeneratedOutputs(dir) {
   return new Set(
     fs
-      .readdirSync(outputDir)
+      .readdirSync(dir)
       .filter((file) => GENERATED_SUFFIXES.some((suffix) => file.endsWith(suffix))),
   )
 }
 
-function clearGeneratedOutputs(outputs) {
+function publishOutputs(tempDir, publishedOutputs) {
+  const outputs = listGeneratedOutputs(tempDir)
+
   for (const file of outputs) {
+    fs.copyFileSync(path.join(tempDir, file), path.join(outputDir, file))
+  }
+
+  for (const file of publishedOutputs.difference(outputs)) {
     fs.unlinkSync(path.join(outputDir, file))
   }
 }
@@ -139,13 +145,13 @@ function buildMrsForFile(file, tempDir, publishedOutputs) {
 
     const inputFile = path.join(tempDir, `${baseName}.${behavior}.txt`)
     writeTextFile(inputFile, rules.length > 0 ? rules : [MRS_PLACEHOLDERS[behavior]])
-    convertRuleset(behavior, inputFile, path.join(outputDir, outputName))
+    convertRuleset(behavior, inputFile, path.join(tempDir, outputName))
   }
 
   const classicalName = `${baseName}.classical.list`
 
   if (classicalRules.length > 0 || publishedOutputs.has(classicalName)) {
-    const outputFile = path.join(outputDir, classicalName)
+    const outputFile = path.join(tempDir, classicalName)
     writeTextFile(outputFile, classicalRules, [
       '# 此文件为自动生成，请勿手动修改',
       `# 源文件: src/Clash/List/${file}`,
@@ -174,13 +180,13 @@ function main() {
     return
   }
 
-  const publishedOutputs = listGeneratedOutputs()
-  clearGeneratedOutputs(publishedOutputs)
-
+  const publishedOutputs = listGeneratedOutputs(outputDir)
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'clash-mrs-'))
 
   try {
     const results = listFiles.map((file) => buildMrsForFile(file, tempDir, publishedOutputs))
+    // 全部转换成功后才更新成品目录，转换失败时已发布的文件保持不变
+    publishOutputs(tempDir, publishedOutputs)
 
     console.warn('MRS 规则生成完成')
     for (const result of results) {

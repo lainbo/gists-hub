@@ -50,7 +50,7 @@ pnpm run generateClashYaml
 4. 将 `DOMAIN-KEYWORD`、`PROCESS-NAME`、`DST-PORT`、`IP-ASN` 等无法转换为 `mrs` 的规则写入 `<RuleName>.classical.list`。
 5. 调用 `mihomo convert-ruleset domain text` 生成 `<RuleName>.domain.mrs`。
 6. 调用 `mihomo convert-ruleset ipcidr text` 生成 `<RuleName>.ipcidr.mrs`。
-7. 每次生成前清理旧的 MRS 和 classical 成品，避免源规则删除后留下失效文件。
+7. 先在临时目录生成，全部成功后再更新 `MRS/`，并清理源规则已删除的旧成品；生成失败时 `MRS/` 保持不变。
 
 分类逻辑故意使用白名单：
 
