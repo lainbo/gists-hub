@@ -100,9 +100,14 @@ function listGeneratedOutputs() {
   )
 }
 
-function clearGeneratedOutputs(outputs) {
+// 全部转换成功后才替换旧成品，中途失败时已发布的文件保持不变
+function replaceGeneratedOutputs(outputs, stagingDir) {
   for (const file of outputs) {
     fs.unlinkSync(path.join(outputDir, file))
+  }
+
+  for (const file of fs.readdirSync(stagingDir)) {
+    fs.copyFileSync(path.join(stagingDir, file), path.join(outputDir, file))
   }
 }
 
@@ -113,7 +118,7 @@ function convertRuleset(behavior, inputFile, outputFile) {
 }
 
 // 已分发的配置按固定地址引用成品，所以规则清空后也要保留已发布的成品；mrs 不能为空，写入不会出现在真实流量里的保留域名和地址
-function buildMrsForFile(file, tempDir, publishedOutputs) {
+function buildMrsForFile(file, tempDir, stagingDir, publishedOutputs) {
   const baseName = path.basename(file, '.list')
   const content = stripBom(fs.readFileSync(path.join(inputDir, file), 'utf8'))
   const parsedRules = content.split('\n').map(parseRule).filter(Boolean)
@@ -139,13 +144,13 @@ function buildMrsForFile(file, tempDir, publishedOutputs) {
 
     const inputFile = path.join(tempDir, `${baseName}.${behavior}.txt`)
     writeTextFile(inputFile, rules.length > 0 ? rules : [MRS_PLACEHOLDERS[behavior]])
-    convertRuleset(behavior, inputFile, path.join(outputDir, outputName))
+    convertRuleset(behavior, inputFile, path.join(stagingDir, outputName))
   }
 
   const classicalName = `${baseName}.classical.list`
 
   if (classicalRules.length > 0 || publishedOutputs.has(classicalName)) {
-    const outputFile = path.join(outputDir, classicalName)
+    const outputFile = path.join(stagingDir, classicalName)
     writeTextFile(outputFile, classicalRules, [
       '# 此文件为自动生成，请勿手动修改',
       `# 源文件: src/Clash/List/${file}`,
@@ -175,12 +180,15 @@ function main() {
   }
 
   const publishedOutputs = listGeneratedOutputs()
-  clearGeneratedOutputs(publishedOutputs)
-
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'clash-mrs-'))
+  const stagingDir = path.join(tempDir, 'output')
 
   try {
-    const results = listFiles.map((file) => buildMrsForFile(file, tempDir, publishedOutputs))
+    ensureDir(stagingDir)
+    const results = listFiles.map((file) =>
+      buildMrsForFile(file, tempDir, stagingDir, publishedOutputs),
+    )
+    replaceGeneratedOutputs(publishedOutputs, stagingDir)
 
     console.warn('MRS 规则生成完成')
     for (const result of results) {
