@@ -390,10 +390,12 @@ payload:
   - DOMAIN-SUFFIX,mioffice.cn
   - DOMAIN-SUFFIX,miot-spec.org
   - DOMAIN-SUFFIX,mipay.com
+  - DOMAIN-SUFFIX,mipay.net
   - DOMAIN-SUFFIX,misc.in.duokanbox.com
   - DOMAIN-SUFFIX,mitvos.com
   - DOMAIN-SUFFIX,miui.com
   - DOMAIN-SUFFIX,miwifi.com
+  - DOMAIN-SUFFIX,mixiaojin.com
   - DOMAIN-SUFFIX,sentry.d.mi.com
   - DOMAIN-SUFFIX,sentry.d.xiaomi.net
   - DOMAIN-SUFFIX,stats.music.xiaomi.com
@@ -406,6 +408,7 @@ payload:
   - DOMAIN-SUFFIX,xiaomi.cn
   - DOMAIN-SUFFIX,xiaomi.com
   - DOMAIN-SUFFIX,xiaomi.net
+  - DOMAIN-SUFFIX,xiaomiauto.com
   - DOMAIN-SUFFIX,xiaomicp.com
   - DOMAIN-SUFFIX,xiaomidns.cn
   - DOMAIN-SUFFIX,xiaomidns.com
@@ -490,8 +493,10 @@ payload:
   - DOMAIN-SUFFIX,maoyan.com
   - DOMAIN-SUFFIX,meituan.com
   - DOMAIN-SUFFIX,meituan.net
+  - DOMAIN-SUFFIX,mt.cn
   - DOMAIN-SUFFIX,mtyun.com
   - DOMAIN-SUFFIX,neixin.cn
+  - DOMAIN-SUFFIX,qiandai.com
   - DOMAIN-SUFFIX,sankuai.com
   - DOMAIN-KEYWORD,weibo
   - DOMAIN-SUFFIX,weibo.cn
@@ -752,6 +757,8 @@ payload:
   - DOMAIN-SUFFIX,yqbimg.net
   - DOMAIN-SUFFIX,95516.com
   - DOMAIN-SUFFIX,95516.net
+  - DOMAIN-SUFFIX,abchina.com.cn
+  - DOMAIN-SUFFIX,aibank.com
   - DOMAIN-SUFFIX,bankcomm.cn
   - DOMAIN-SUFFIX,bankofbeijing.com.cn
   - DOMAIN-SUFFIX,bocd.com.cn
@@ -770,6 +777,7 @@ payload:
   - DOMAIN-SUFFIX,citibank.com.cn
   - DOMAIN-SUFFIX,citic
   - DOMAIN-SUFFIX,citic-prudential.com.cn
+  - DOMAIN-SUFFIX,citicaibank.cn
   - DOMAIN-SUFFIX,citicbank.com
   - DOMAIN-SUFFIX,citiccapital.com
   - DOMAIN-SUFFIX,citiciam.com
@@ -778,28 +786,33 @@ payload:
   - DOMAIN-SUFFIX,citicsf.com
   - DOMAIN-SUFFIX,clsa.com
   - DOMAIN-SUFFIX,cmbc.com.cn
+  - DOMAIN-SUFFIX,crbank.com.cn
   - DOMAIN-SUFFIX,csc108.com
   - DOMAIN-SUFFIX,csxbank.com
   - DOMAIN-SUFFIX,cup.com.cn
   - DOMAIN-SUFFIX,cup62.cn
   - DOMAIN-SUFFIX,ecitic.com
   - DOMAIN-SUFFIX,fbank.com
+  - DOMAIN-SUFFIX,hsbank.com.cn
   - DOMAIN-SUFFIX,hsbc.com.cn
   - DOMAIN-SUFFIX,hsbcinsurance.com.cn
   - DOMAIN-SUFFIX,hsbcqh.com.cn
   - DOMAIN-SUFFIX,hxb.com.cn
   - DOMAIN-SUFFIX,ibangbank.com
   - DOMAIN-SUFFIX,joying.com
+  - DOMAIN-SUFFIX,jsbchina.cn
   - DOMAIN-SUFFIX,kcbebank.com
   - DOMAIN-SUFFIX,kshbank.cn
   - DOMAIN-SUFFIX,ms-bank.cn
   - DOMAIN-SUFFIX,mybank.cn
+  - DOMAIN-SUFFIX,nbcb.com.cn
   - DOMAIN-SUFFIX,newupbank.com
   - DOMAIN-SUFFIX,njcb.com.cn
   - DOMAIN-SUFFIX,onebank.com.cn
   - DOMAIN-SUFFIX,shrbank.com
   - DOMAIN-SUFFIX,spdb.com.cn
   - DOMAIN-SUFFIX,suningbank.com
+  - DOMAIN-SUFFIX,suzhoubank.com
   - DOMAIN-SUFFIX,tctpwebankcdn.net
   - DOMAIN-SUFFIX,unionpay.com
   - DOMAIN-SUFFIX,unionpay.net
